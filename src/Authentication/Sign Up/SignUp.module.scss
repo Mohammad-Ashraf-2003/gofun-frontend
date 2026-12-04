@@ -1,0 +1,295 @@
+.signupPage {
+  --signup-ink: #164c58;
+  --signup-teal: #2da391;
+  --signup-mint: #16b568;
+  --signup-field: #f2f1ee;
+  min-height: 100svh;
+  padding: 0 3.2% 0;
+  color: var(--signup-ink);
+  background: #faf9f6;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+.signupHeader {
+  position: relative;
+  display: flex;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+}
+
+.backButton {
+  position: absolute;
+  left: -13px;
+  top: 4px;
+  display: grid;
+  width: 32px;
+  height: 30px;
+  place-items: center;
+  color: var(--signup-teal);
+  cursor: pointer;
+  &:hover {
+    background: var(--signup-field);
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 22px;
+}
+
+.brandIcon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--signup-mint);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.signupContent {
+  max-width: 720px;
+}
+
+.signupTitle {
+  margin: 2px 0 0;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.signupSubtitle {
+  margin: 2px 0 15px;
+  font-size: 13px;
+}
+
+.signupForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 180px 180px;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldErrors,
+.formError {
+  margin: -3px 0 0;
+  padding-left: 16px;
+  color: #b42318;
+  font-size: 11px;
+}
+
+.formError {
+  padding-left: 0;
+}
+
+.fieldLabel,
+.formFieldset legend {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nameRow .fieldLabel {
+  margin-left: 12px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.inputWrap {
+  display: flex;
+  width: 100%;
+  height: 29px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: 20px;
+  background: var(--signup-field);
+  color: #a8aaa7;
+}
+
+.fieldIcon {
+  flex: 0 0 14px;
+  color: var(--signup-teal);
+  font-size: 13px;
+  text-align: center;
+}
+
+.inputWrap input,
+.inputWrap select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #606c6b;
+  font:
+    11px "Trebuchet MS",
+    Arial,
+    sans-serif;
+}
+
+.inputWrap input::placeholder,
+.inputWrap select:invalid {
+  color: #a9aaa8;
+  opacity: 1;
+}
+
+.inputWrap select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.formFieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.birthField {
+  width: 400px;
+}
+
+.birthField legend {
+  margin: 0 0 10px 12px;
+}
+
+.birthRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.birthRow .inputWrap {
+  height: 34px;
+  justify-content: center;
+  gap: 9px;
+}
+
+.birthRow select {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.emailField {
+  width: 230px;
+  margin-left: 12px;
+}
+
+.genderField {
+  width: 170px;
+  margin-left: 8px;
+}
+
+.genderField .inputWrap {
+  margin-left: 0;
+}
+
+.passwordRow {
+  margin-left: 8px;
+}
+
+.passwordRow .field {
+  gap: 9px;
+}
+
+.passwordRow .inputWrap {
+  width: 190px;
+}
+
+.passwordVisibilityButton {
+  flex: 0 0 auto;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--signup-teal);
+  cursor: pointer;
+  font:
+    700 10px "Trebuchet MS",
+    Arial,
+    sans-serif;
+}
+
+.passwordVisibilityButton:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--signup-teal);
+  outline-offset: 2px;
+}
+
+.submitRow {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 8px 0 0 52px;
+}
+
+.submitButton {
+  width: 208px;
+  height: 33px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--signup-teal);
+  color: white;
+  cursor: pointer;
+  font:
+    700 13px "Trebuchet MS",
+    Arial,
+    sans-serif;
+}
+
+.paperPlane {
+  display: inline-block;
+  color: var(--signup-teal);
+  font-size: 35px;
+  line-height: 1;
+  transform: rotate(-20deg);
+}
+
+@media (max-width: 560px) {
+  .signupPage {
+    padding: 0 20px 24px;
+  }
+
+  .signupContent {
+    width: 100%;
+  }
+
+  .formRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: 100%;
+    gap: 12px;
+  }
+
+  .birthField {
+    width: 100%;
+  }
+
+  .birthRow {
+    gap: 10px;
+  }
+
+  .passwordRow .inputWrap {
+    width: 100%;
+  }
+
+  .submitRow {
+    margin-left: 0;
+  }
+}
