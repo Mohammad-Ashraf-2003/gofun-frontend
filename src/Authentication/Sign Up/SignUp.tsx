@@ -12,6 +12,8 @@ import type { SignUpPageProps } from "../../Interfaces/Sign Up/SignUpProps";
 const personIcon = "/Authentication-Images/Sign-Up/bi_person-circle.svg";
 const emailIcon = "/Authentication-Images/Sign-Up/clarity_email-solid.svg";
 const planeIcon = "/Authentication-Images/Sign-Up/clarity_airplane-line.svg";
+const brandIcon =
+  "/Authentication-Images/Sign-Up/basil_location-check-outline.svg";
 
 const SignUp = ({ navigateTo }: SignUpPageProps) => {
   const {
@@ -152,7 +154,10 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
         </nav>
         <div className={styles.footerBrand}>
           <p>© 2025 GoFun Jordan. Crafted with Karam &amp; AI Intelligence. All rights reserved.</p>
-          <strong>GoFun</strong>
+          <div className={styles.footerLogo}>
+            <strong>GoFun</strong>
+            <img src={brandIcon} alt="" aria-hidden="true" />
+          </div>
         </div>
       </footer>
     </main>
