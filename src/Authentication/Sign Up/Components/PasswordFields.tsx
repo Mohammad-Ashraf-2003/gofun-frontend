@@ -16,7 +16,7 @@ const PasswordFields = ({
   <div className={`${styles.formRow} ${styles.passwordRow}`}>
     <PasswordField
       id="password"
-      label="Password"
+      label="كلمة المرور"
       value={password}
       visible={passwordVisible}
       errors={passwordErrors}
@@ -25,7 +25,7 @@ const PasswordFields = ({
     />
     <PasswordField
       id="confirmPassword"
-      label="Confirm Password"
+      label="تأكيد كلمة المرور"
       value={confirmPassword}
       visible={confirmPasswordVisible}
       errors={confirmPasswordErrors}
@@ -72,7 +72,7 @@ function PasswordField({
           type={visible ? "text" : "password"}
           autoComplete="new-password"
           placeholder={
-            id === "password" ? "Create a password" : "Confirm your password"
+            id === "password" ? "8 رموز على الأقل" : "أعد إدخال كلمة المرور"
           }
           value={value}
           onChange={onChange}
