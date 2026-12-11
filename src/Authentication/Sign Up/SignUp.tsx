@@ -12,6 +12,8 @@ import type { SignUpPageProps } from "../../Interfaces/Sign Up/SignUpProps";
 const personIcon = "/Authentication-Images/Sign-Up/bi_person-circle.svg";
 const emailIcon = "/Authentication-Images/Sign-Up/clarity_email-solid.svg";
 const planeIcon = "/Authentication-Images/Sign-Up/clarity_airplane-line.svg";
+const brandIcon =
+  "/Authentication-Images/Sign-Up/basil_location-check-outline.svg";
 
 const SignUp = ({ navigateTo }: SignUpPageProps) => {
   const {
@@ -30,23 +32,35 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
   } = useSignUp(navigateTo);
 
   return (
-    <main className={styles.signupPage}>
+    <main className={styles.signupPage} dir="rtl">
       <SignUpHeader goToLogin={goToLogin} />
       <section className={styles.signupContent} aria-labelledby="signupTitle">
+        <div className={styles.accountIcon} aria-hidden="true">♙+</div>
         <h1 className={styles.signupTitle} id="signupTitle">
-          Create New Account
+          إنشاء حساب جديد
         </h1>
         <p className={styles.signupSubtitle}>
-          Join GoFun and start planning your next adventure!
+          ابدأ بتخطيط رحلتك القادمة بكل سهولة
         </p>
 
         <form className={styles.signupForm} onSubmit={handleSignup} noValidate>
+          <div className={styles.socialRow}>
+            <button className={styles.socialButton} type="button">
+              <span className={styles.googleIcon}>G</span>
+              المتابعة باستخدام Google
+            </button>
+            <button className={styles.socialButton} type="button">
+              <span className={styles.appleIcon}>●</span>
+              التسجيل بواسطة Apple
+            </button>
+          </div>
+          <div className={styles.divider}><span>أو عبر البريد الإلكتروني</span></div>
           <div className={`${styles.formRow} ${styles.nameRow}`}>
             <FormField
               id="firstName"
-              label="First Name"
+              label="الاسم الأول"
               autoComplete="given-name"
-              placeholder="Enter your first name"
+              placeholder="مثال: أحمد"
               value={form.firstName}
               icon={personIcon}
               errors={fieldErrors.firstName}
@@ -54,9 +68,9 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
             />
             <FormField
               id="lastName"
-              label="Last Name"
+              label="اسم العائلة"
               autoComplete="family-name"
-              placeholder="Enter your last name"
+              placeholder="مثال: العبداللات"
               value={form.lastName}
               icon={personIcon}
               errors={fieldErrors.lastName}
@@ -76,10 +90,10 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
 
           <FormField
             id="email"
-            label="Email"
+            label="البريد الإلكتروني"
             type="email"
             autoComplete="email"
-            placeholder="Enter your email"
+            placeholder="ahmad@example.com"
             value={form.email}
             icon={emailIcon}
             errors={fieldErrors.email}
@@ -102,13 +116,18 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
             onChange={handleTextChange}
           />
 
+          <label className={styles.terms}>
+            <input type="checkbox" required />
+            <span>أوافق على <a href="#terms">شروط الاستخدام وسياسة الخصوصية</a> وحماية البيانات.</span>
+          </label>
+
           <div className={styles.submitRow}>
             <button
               className={styles.submitButton}
               type="submit"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Creating account..." : "Create Account"}
+              {isSubmitting ? "جاري إنشاء الحساب..." : "إنشاء الحساب"}
             </button>
             <span className={styles.paperPlane} aria-hidden="true">
               <img src={planeIcon} alt="" />
@@ -119,8 +138,28 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
               {errorMessage}
             </p>
           )}
+          <p className={styles.loginPrompt}>
+            لديك حساب بالفعل؟ <button type="button" onClick={goToLogin}>تسجيل الدخول</button>
+          </p>
         </form>
       </section>
+      <footer className={styles.signupFooter}>
+        <nav className={styles.footerLinks} aria-label="روابط مفيدة">
+          <a href="#ai-itinerary">AI Itinerary Guide</a>
+          <a href="#heritage">Cultural Heritage</a>
+          <a href="#dead-sea">Dead Sea Spa</a>
+          <a href="#wadi-rum">Wadi Rum Camps</a>
+          <a href="#petra">Petra Day Trips</a>
+          <a href="#privacy">Privacy &amp; Terms</a>
+        </nav>
+        <div className={styles.footerBrand}>
+          <p>© 2025 GoFun Jordan. Crafted with Karam &amp; AI Intelligence. All rights reserved.</p>
+          <div className={styles.footerLogo}>
+            <strong>GoFun</strong>
+            <img src={brandIcon} alt="" aria-hidden="true" />
+          </div>
+        </div>
+      </footer>
     </main>
   );
 };

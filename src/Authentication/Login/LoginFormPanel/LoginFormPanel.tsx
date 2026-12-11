@@ -3,103 +3,27 @@
 import styles from "./LoginFormPanel.module.scss";
 import useLoginFormPanelLogic from "./useLoginFormPanelLogic";
 
-const LoginFormPanel = () => {
-  const {
-    emailOrPhone,
-    setEmailOrPhone,
-    password,
-    setPassword,
-    passwordVisible,
-    togglePasswordVisibility,
-    errorMessage,
-    isSubmitting,
-    handleLogin,
-    goToSignUp,
-  } = useLoginFormPanelLogic();
-  return (
-    <div className={styles.loginFormPanel} aria-labelledby="loginTitle">
-      <div className={styles.modeSwitch}><button type="button">تسجيل الدخول ←</button><span>♙ إنشاء حساب جديد</span></div>
-      <p className={styles.eyebrow}>◉ انضم لعشاق المغامرة والترحال</p>
-      <h1 className={styles.loginTitle} id="loginTitle">
-        أهلاً بك مجدداً في <b>GoFun Jordan</b>
-      </h1>
-      <div>
-        <p className={styles.loginIntro}>
-          سجّل دخولك لمتابعة مغامراتك القادمة، استعراض تذاكرك المحفوظة، وتخطيط مساراتك المخصصة في المملكة.
-        </p>
+type Language = "ar" | "en";
 
-        <div className={styles.socialButtons}><button type="button">🇬 Google &nbsp; المتابعة باستخدام</button><button type="button">● Apple &nbsp; المتابعة باستخدام</button></div>
+const copy = {
+  ar: { login: "تسجيل الدخول ←", signUp: "♙ إنشاء حساب جديد", eyebrow: "◉ انضم لعشاق المغامرة والترحال", title: "أهلاً بك مجدداً في", intro: "سجّل دخولك لمتابعة مغامراتك القادمة، واستعراض تذاكرك المحفوظة، وتخطيط مساراتك المخصصة في المملكة.", google: "🇬 Google  المتابعة باستخدام", apple: "● Apple  المتابعة باستخدام", via: "أو عبر البريد الإلكتروني / الهاتف", email: "البريد الإلكتروني أو رقم الهاتف الأردني", password: "كلمة المرور", show: "إظهار", hide: "إخفاء", forgot: "نسيت كلمة المرور؟", submit: "تسجيل الدخول واستكشاف الأردن ←", submitting: "جارٍ تسجيل الدخول...", noAccount: "ليس لديك حساب بعد؟", create: "انضم الآن مجاناً وأنشئ GoFun", placeholder: "name@example.com أو 0790000000" },
+  en: { login: "Login →", signUp: "♙ Create an account", eyebrow: "◉ Join adventure lovers and travellers", title: "Welcome back to", intro: "Sign in to follow your next adventures, view saved tickets, and plan your custom routes around Jordan.", google: "Continue with Google", apple: "Continue with Apple", via: "or continue with email / phone", email: "Email or Jordanian phone number", password: "Password", show: "Show", hide: "Hide", forgot: "Forgot your password?", submit: "Sign in and explore Jordan →", submitting: "Signing in...", noAccount: "Don't have an account?", create: "Join free and create your GoFun account", placeholder: "name@example.com or 0790000000" },
+} as const;
 
-        <form className={styles.loginForm} onSubmit={handleLogin}>
-          <div className={styles.loginField}>
-            <label className={styles.loginLabel} htmlFor="loginEmail">البريد الإلكتروني أو رقم الهاتف الأردني</label>
-            <input
-              className={styles.loginInput}
-              id="loginEmail"
-              name="emailOrPhone"
-              type="text"
-              autoComplete="username"
-              placeholder="079name@example.com  ✉"
-              value={emailOrPhone}
-              onChange={(event) => setEmailOrPhone(event.currentTarget.value)}
-              required
-            />
-          </div>
-          <div className={styles.loginField}>
-            <label className={styles.loginLabel} htmlFor="loginPassword">كلمة المرور</label>
-            <div className={styles.passwordInputWrap}>
-              <input
-                className={styles.loginInput}
-                id="loginPassword"
-                name="password"
-                type={passwordVisible ? "text" : "password"}
-                placeholder="••••••••"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.currentTarget.value)}
-                required
-              />
-              <button
-                className={styles.passwordVisibilityButton}
-                type="button"
-                onClick={togglePasswordVisibility}
-                aria-label={`${passwordVisible ? "Hide" : "Show"} password`}
-                aria-pressed={passwordVisible}
-                aria-controls="loginPassword"
-              >
-                {passwordVisible ? "إخفاء" : "إظهار"}
-              </button>
-            </div>
-          </div>
-          <button className={styles.forgotPassword} type="button">
-            نسيت كلمة المرور؟
-          </button>
-          <button
-            className={styles.loginSubmit}
-            type="submit"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? "جارٍ تسجيل الدخول..." : "تسجيل الدخول واستكشاف الأردن ←"}
-          </button>
-          {errorMessage && <p role="alert">{errorMessage}</p>}
-        </form>
-
-        <div className={styles.formDivider}>
-          <span>لديك حساب بعد؟</span>
-        </div>
-        <button
-          onClick={goToSignUp}
-          className={styles.signupLink}
-          type="button"
-        >
-          <span>انضم الآن مجاناً وأنشئ GoFun</span>
-          <span className={styles.signupArrow} aria-hidden="true">
-            &#8594;
-          </span>
-        </button>
-      </div>
-    </div>
-  );
+const LoginFormPanel = ({ language }: { language: Language }) => {
+  const text = copy[language];
+  const form = useLoginFormPanelLogic();
+  return <div className={styles.loginFormPanel} aria-labelledby="loginTitle">
+    <div className={styles.modeSwitch}><button type="button">{text.login}</button><span>{text.signUp}</span></div><p className={styles.eyebrow}>{text.eyebrow}</p>
+    <h1 className={styles.loginTitle} id="loginTitle">{text.title} <b>GoFun Jordan</b></h1><p className={styles.loginIntro}>{text.intro}</p>
+    <div className={styles.socialButtons}><button type="button">{text.google}</button><button type="button">{text.apple}</button></div>
+    <form className={styles.loginForm} onSubmit={form.handleLogin} style={{ "--login-divider": `"${text.via}"` } as React.CSSProperties}>
+      <div className={styles.loginField}><label className={styles.loginLabel} htmlFor="loginEmail">{text.email}</label><input className={styles.loginInput} id="loginEmail" name="emailOrPhone" type="text" autoComplete="username" placeholder={text.placeholder} value={form.emailOrPhone} onChange={(event) => form.setEmailOrPhone(event.currentTarget.value)} required /></div>
+      <div className={styles.loginField}><label className={styles.loginLabel} htmlFor="loginPassword">{text.password}</label><div className={styles.passwordInputWrap}><input className={styles.loginInput} id="loginPassword" name="password" type={form.passwordVisible ? "text" : "password"} placeholder="••••••••" autoComplete="current-password" value={form.password} onChange={(event) => form.setPassword(event.currentTarget.value)} required /><button className={styles.passwordVisibilityButton} type="button" onClick={form.togglePasswordVisibility} aria-label={`${form.passwordVisible ? text.hide : text.show} ${text.password}`} aria-pressed={form.passwordVisible} aria-controls="loginPassword">{form.passwordVisible ? text.hide : text.show}</button></div></div>
+      <button className={styles.forgotPassword} type="button">{text.forgot}</button><button className={styles.loginSubmit} type="submit" disabled={form.isSubmitting}>{form.isSubmitting ? text.submitting : text.submit}</button>{form.errorMessage && <p role="alert">{form.errorMessage}</p>}
+    </form>
+    <div className={styles.formDivider}><span>{text.noAccount}</span></div><button onClick={form.goToSignUp} className={styles.signupLink} type="button"><span>{text.create}</span><span className={styles.signupArrow} aria-hidden="true">→</span></button>
+  </div>;
 };
 
 export default LoginFormPanel;
