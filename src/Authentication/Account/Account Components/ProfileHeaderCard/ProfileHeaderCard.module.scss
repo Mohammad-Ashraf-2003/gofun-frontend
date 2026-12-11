@@ -1,0 +1,441 @@
+.profileHeaderCard {
+  background: #ffffff;
+  border-bottom: 1px solid var(--acc-border);
+}
+
+.coverBanner {
+  position: relative;
+  height: 196px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #6b462b, #b57b45);
+}
+
+.coverImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.coverOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(15 24 22 / 24%) 0%,
+    rgb(15 24 22 / 8%) 55%,
+    rgb(15 24 22 / 42%) 100%
+  );
+}
+
+.coverControls {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.coverEditButton,
+.coverLocationBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.coverEditButton {
+  border: 1px solid rgb(255 255 255 / 35%);
+  background: rgb(20 30 28 / 55%);
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.coverLocationBadge {
+  background: rgb(255 255 255 / 92%);
+  color: var(--acc-teal);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+}
+
+.coverEditButton svg,
+.coverLocationBadge svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.profileMain {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 32px 20px;
+}
+
+.identityBlock {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.avatarWrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 112px;
+  height: 112px;
+  margin-top: -54px;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: #e7f0ed;
+  box-shadow: 0 8px 20px rgb(16 40 36 / 18%);
+}
+
+.avatarImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatarVerified {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--acc-teal);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.identityText {
+  padding-top: 10px;
+}
+
+.tierBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c97c22, #a86214);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tierBadge svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.profileName {
+  margin: 6px 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--acc-ink);
+}
+
+.profileMeta {
+  margin: 0;
+  color: var(--acc-muted);
+  font-size: 13px;
+}
+
+.profileActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.outlineActionBtn,
+.primaryActionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.outlineActionBtn {
+  border: 1px solid #d4e1dc;
+  background: #ffffff;
+  color: var(--acc-ink);
+}
+
+.primaryActionBtn {
+  border: 0;
+  background: var(--acc-teal);
+  color: #ffffff;
+}
+
+.outlineActionBtn svg,
+.primaryActionBtn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 4px 32px 20px;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e7efec;
+  border-radius: 12px;
+  background: #f9fbfb;
+}
+
+.statIconBox {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.statIconBox svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tone_teal {
+  background: #e3f4ef;
+  color: #007063;
+}
+
+.tone_amber {
+  background: #fdf0de;
+  color: #b97014;
+}
+
+.tone_mint {
+  background: #e5f5f1;
+  color: #087a6b;
+}
+
+.tone_slate {
+  background: #eaf0f8;
+  color: #365c87;
+}
+
+.statInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statInfo strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--acc-ink);
+  line-height: 1.15;
+}
+
+.statInfo span {
+  color: var(--acc-muted);
+  font-size: 12px;
+}
+
+.profileTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: 12px 32px;
+  border-top: 1px solid #edf3f0;
+  background: #ffffff;
+}
+
+.tabButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #455551;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabButton svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tabButton:hover {
+  background: #f2f7f5;
+  color: var(--acc-teal);
+}
+
+.activeTabButton {
+  background: var(--acc-teal);
+  color: #ffffff;
+}
+
+.activeTabButton:hover {
+  background: var(--acc-teal);
+  color: #ffffff;
+}
+
+.tabCountBadge {
+  display: inline-grid;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Desktop: 992px – 1199.98px */
+@media (max-width: 1199.98px) {
+  .profileMain,
+  .statsGrid,
+  .profileTabs {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+/* Tablet: 768px – 991.98px */
+@media (max-width: 991.98px) {
+  .profileMain {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profileTabs {
+    gap: 8px 10px;
+  }
+}
+
+/* Small Tablet / Large Mobile: 576px – 767.98px */
+@media (max-width: 767.98px) {
+  .coverBanner {
+    height: 172px;
+  }
+
+  .profileMain,
+  .statsGrid,
+  .profileTabs {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .avatarWrap {
+    width: 98px;
+    height: 98px;
+    margin-top: -48px;
+  }
+}
+
+/* Mobile: max-width: 575.98px */
+@media (max-width: 575.98px) {
+  .coverBanner {
+    height: 154px;
+  }
+
+  .coverControls {
+    top: 12px;
+    right: 14px;
+    left: 14px;
+  }
+
+  .profileMain {
+    padding: 0 16px 18px;
+  }
+
+  .identityBlock {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .avatarWrap {
+    width: 92px;
+    height: 92px;
+    margin-top: -46px;
+  }
+
+  .profileActions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .statsGrid,
+  .profileTabs {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tabButton {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}

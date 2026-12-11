@@ -1,0 +1,128 @@
+.upcomingTripCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--acc-border);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.upcomingTripInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.upcomingThumb {
+  display: grid;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 12px;
+  background: #edf2f6;
+  color: #5b7285;
+}
+
+.upcomingThumb svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.upcomingMetaTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.upcomingPill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fdebd3;
+  color: #a65a08;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.upcomingDate {
+  color: var(--acc-muted);
+  font-size: 12px;
+}
+
+.upcomingDetails h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.upcomingDetails p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--acc-muted);
+  font-size: 12px;
+}
+
+.qrTicketButton {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--acc-teal);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qrTicketButton svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+/* Desktop: 992px – 1199.98px */
+@media (max-width: 1199.98px) {
+  .upcomingTripCard {
+    padding: 16px 18px;
+  }
+}
+
+/* Tablet: 768px – 991.98px */
+@media (max-width: 991.98px) {
+  .upcomingTripCard {
+    gap: 14px;
+  }
+}
+
+/* Small Tablet / Large Mobile: 576px – 767.98px */
+@media (max-width: 767.98px) {
+  .upcomingTripCard {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile: max-width: 575.98px */
+@media (max-width: 575.98px) {
+  .upcomingTripCard {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .qrTicketButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

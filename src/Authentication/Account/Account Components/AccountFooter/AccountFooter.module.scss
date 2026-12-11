@@ -1,0 +1,307 @@
+.emergencyBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 32px;
+  border-top: 1px solid #f7cdcd;
+  border-bottom: 1px solid #f7cdcd;
+  background: #fde8e8;
+}
+
+.emergencyBanner p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #991b1b;
+  font-size: 13px;
+}
+
+.emergencyAlertMark {
+  color: #c81e1e;
+  font-size: 15px;
+}
+
+.emergencyCallBtn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #c81e1e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.emergencyCallBtn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.accountFooter {
+  padding: 36px 32px 24px;
+  background: #ffffff;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr) minmax(0, 0.9fr) minmax(0, 1.15fr);
+  gap: 28px;
+}
+
+.footerBrandTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.footerBrandMark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--acc-teal);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.footerBrandTitle strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--acc-ink);
+}
+
+.footerDescription {
+  margin: 0 0 14px;
+  color: var(--acc-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.partnerBadgeCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e1e8f2;
+  border-radius: 12px;
+  background: #f3f6fb;
+}
+
+.partnerShield {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--acc-teal);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgb(16 40 36 / 8%);
+}
+
+.partnerBadgeCard strong {
+  display: block;
+  font-size: 12px;
+  color: var(--acc-ink);
+}
+
+.partnerBadgeCard span {
+  display: block;
+  color: var(--acc-muted);
+  font-size: 11px;
+}
+
+.footerLinksCol h3,
+.footerNewsletterCol h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--acc-ink);
+}
+
+.footerLinksCol ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerLinksCol a {
+  color: var(--acc-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footerLinksCol a:hover {
+  color: var(--acc-teal);
+}
+
+.footerNewsletterCol p {
+  margin: 0 0 12px;
+  color: var(--acc-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.newsletterForm {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.newsletterForm input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d5e2dd;
+  border-radius: 10px;
+  background: #f7faf9;
+  color: var(--acc-ink);
+  font-size: 12px;
+  outline: 0;
+}
+
+.newsletterForm input:focus {
+  border-color: var(--acc-teal);
+}
+
+.newsletterForm button {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--acc-teal);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.footerNewsletterCol small {
+  color: var(--acc-muted);
+  font-size: 11px;
+}
+
+.footerBottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 26px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #f3f5fa;
+}
+
+.footerBottomBar p {
+  margin: 0;
+  color: var(--acc-muted);
+  font-size: 12px;
+}
+
+.socialRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--acc-muted);
+  font-size: 12px;
+}
+
+.socialRow a {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid #dde4ef;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #3d4f62;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.socialRow a:hover {
+  border-color: var(--acc-teal);
+  color: var(--acc-teal);
+}
+
+/* Desktop: 992px – 1199.98px */
+@media (max-width: 1199.98px) {
+  .emergencyBanner,
+  .accountFooter {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .footerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+/* Tablet: 768px – 991.98px */
+@media (max-width: 991.98px) {
+  .emergencyBanner {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footerGrid {
+    gap: 22px;
+  }
+}
+
+/* Small Tablet / Large Mobile: 576px – 767.98px */
+@media (max-width: 767.98px) {
+  .emergencyBanner,
+  .accountFooter {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .footerBottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile: max-width: 575.98px */
+@media (max-width: 575.98px) {
+  .emergencyBanner,
+  .accountFooter {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .emergencyBanner,
+  .footerBottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
