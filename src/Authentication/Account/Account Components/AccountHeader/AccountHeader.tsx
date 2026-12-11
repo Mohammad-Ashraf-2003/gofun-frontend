@@ -1,0 +1,84 @@
+"use client";
+
+import { useState } from "react";
+import styles from "./AccountHeader.module.scss";
+
+const HEADER_LINKS = [
+  { href: "/", label: "الرئيسية" },
+  { href: "#destinations", label: "الوجهات والمحافظات" },
+  { href: "#experiences", label: "التجارب والأنشطة" },
+  { href: "#bookings", label: "حجوزاتي" },
+  { href: "#ai-route", label: "مسار الذكاء الاصطناعي" },
+];
+
+const AccountHeader = () => {
+  const [lang, setLang] = useState<"AR" | "EN">("AR");
+
+  return (
+    <header className={styles.topHeader}>
+      <a href="/" className={styles.headerBrand} aria-label="GoFun Jordan">
+        <span className={styles.headerBrandMark} aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8.5" />
+            <polygon points="10,10 15.5,8.5 14,14 8.5,15.5" />
+          </svg>
+        </span>
+        <span className={styles.headerBrandText}>
+          <strong dir="ltr">GoFun Jordan</strong>
+          <small>سياحة ومغامرات الأردن</small>
+        </span>
+      </a>
+
+      <nav className={styles.headerNav} aria-label="التنقل الرئيسي">
+        {HEADER_LINKS.map((link) => (
+          <a key={link.href} href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <div className={styles.headerTools}>
+        <button
+          type="button"
+          className={styles.langPill}
+          onClick={() => setLang((prev) => (prev === "AR" ? "EN" : "AR"))}
+          aria-label="تبديل اللغة"
+        >
+          <span className={lang === "AR" ? styles.langActive : undefined}>
+            AR
+          </span>
+          <span className={styles.langDivider}>/</span>
+          <span className={lang === "EN" ? styles.langActive : undefined}>
+            EN
+          </span>
+        </button>
+
+        <span className={styles.currencyPill}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="12" rx="2" />
+            <circle cx="12" cy="12" r="2.2" />
+          </svg>
+          <span dir="ltr">JOD</span>
+        </span>
+
+        <span className={styles.toolsDivider} aria-hidden="true" />
+
+        <div className={styles.explorerPill}>
+          <span className={styles.explorerName}>رزان</span>
+          <span className={styles.explorerRole}>مستكشف</span>
+        </div>
+
+        <a href="/Login" className={styles.headerAccountBtn}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="9.5" r="2.7" />
+            <path d="M7.5 17.5c1.2-2.2 2.8-3.2 4.5-3.2s3.3 1 4.5 3.2" />
+          </svg>
+          <span>حسابي / تسجيل الدخول</span>
+        </a>
+      </div>
+    </header>
+  );
+};
+
+export default AccountHeader;

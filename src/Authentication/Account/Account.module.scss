@@ -1,0 +1,65 @@
+.accountPage {
+  --acc-teal: #00685c;
+  --acc-teal-deep: #043e38;
+  --acc-mint: #e7f5f1;
+  --acc-amber: #b97014;
+  --acc-ink: #132622;
+  --acc-muted: #5d6d69;
+  --acc-border: #e4ece9;
+  --acc-surface: #ffffff;
+  --acc-bg: #f6f9f8;
+  min-height: 100vh;
+  background: var(--acc-bg);
+  color: var(--acc-ink);
+  font-family: Arial, sans-serif;
+}
+
+.dashboardBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 24px 32px 34px;
+  background: #f8faf9;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* Desktop: 992px – 1199.98px */
+@media (max-width: 1199.98px) {
+  .dashboardBody {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    padding: 22px 24px 30px;
+  }
+}
+
+/* Tablet: 768px – 991.98px */
+@media (max-width: 991.98px) {
+  .dashboardBody {
+    grid-template-columns: 1fr;
+    padding: 20px 24px 28px;
+  }
+}
+
+/* Small Tablet / Large Mobile: 576px – 767.98px */
+@media (max-width: 767.98px) {
+  .dashboardBody {
+    padding: 18px 18px 24px;
+  }
+}
+
+/* Mobile: max-width: 575.98px */
+@media (max-width: 575.98px) {
+  .dashboardBody {
+    gap: 14px;
+    padding: 16px 16px 22px;
+  }
+
+  .mainColumn {
+    gap: 14px;
+  }
+}
