@@ -1,19 +1,22 @@
 "use client";
-
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import styles from "./AccountHeader.module.scss";
-
+import styles from "./GoFunHeader.module.scss";
+type GoFunHeaderProps = {
+  showProfile?: boolean;
+  setShowProfile?: (show: boolean) => void;
+}
 const HEADER_LINKS = [
   { href: "/", label: "الرئيسية" },
-  { href: "#destinations", label: "الوجهات والمحافظات" },
-  { href: "#experiences", label: "التجارب والأنشطة" },
-  { href: "#bookings", label: "حجوزاتي" },
-  { href: "#ai-route", label: "مسار الذكاء الاصطناعي" },
+  { href: "/DestinationsAndGovernorates", label: "الوجهات والمحافظات" },
+  { href: "/Experiences", label: "التجارب والأنشطة" },
+  { href: "/Bookings", label: "حجوزاتي" },
+  { href: "/Ai-Route", label: "مسار الذكاء الاصطناعي" },
 ];
 
-const AccountHeader = () => {
+const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
+  const pathname = usePathname();
   const [lang, setLang] = useState<"AR" | "EN">("AR");
-
   return (
     <header className={styles.topHeader}>
       <a href="/" className={styles.headerBrand} aria-label="GoFun Jordan">
@@ -31,7 +34,11 @@ const AccountHeader = () => {
 
       <nav className={styles.headerNav} aria-label="التنقل الرئيسي">
         {HEADER_LINKS.map((link) => (
-          <a key={link.href} href={link.href}>
+          <a
+            key={link.href}
+            href={link.href}
+            onClick={() => setShowProfile && setShowProfile(false)}
+            className={pathname === link.href ? styles.active : ""}    >
             {link.label}
           </a>
         ))}
@@ -62,11 +69,13 @@ const AccountHeader = () => {
         </span>
 
         <span className={styles.toolsDivider} aria-hidden="true" />
+        {showProfile ? (
+          <div className={styles.explorerPill}>
+            <span className={styles.explorerName}>رزان</span>
+            <span className={styles.explorerRole}>مستكشف</span>
+          </div>
+        ) : null}
 
-        <div className={styles.explorerPill}>
-          <span className={styles.explorerName}>رزان</span>
-          <span className={styles.explorerRole}>مستكشف</span>
-        </div>
 
         <a href="/Login" className={styles.headerAccountBtn}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -81,4 +90,4 @@ const AccountHeader = () => {
   );
 };
 
-export default AccountHeader;
+export default GoFunHeader;

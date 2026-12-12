@@ -1,0 +1,207 @@
+.heroSection {
+  padding: 36px 32px 28px;
+  background: linear-gradient(180deg, #e7f4f0 0%, #f5fbf9 58%, #ffffff 100%);
+  text-align: center;
+}
+
+.heroTopBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border: 1px solid #d9e9e3;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #b9690e;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgb(15 45 40 / 6%);
+}
+
+.heroTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 12px;
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.heroHighlight {
+  color: var(--dg-teal);
+}
+
+.joTag {
+  display: inline-grid;
+  padding: 2px 8px;
+  border: 2px solid var(--dg-ink);
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.heroSubtitle {
+  max-width: 680px;
+  margin: 0 auto 26px;
+  color: var(--dg-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.searchCard {
+  padding: 18px 20px 14px;
+  border: 1px solid #dce8e4;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgb(14 55 48 / 8%);
+  text-align: right;
+}
+
+.searchGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.searchField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dg-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fieldLabel svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--dg-teal);
+  stroke-width: 2;
+}
+
+.searchField select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #dde8e4;
+  border-radius: 10px;
+  background: #f8fbfa;
+  color: var(--dg-ink);
+  font-size: 13px;
+  font-weight: 600;
+  outline: 0;
+  cursor: pointer;
+}
+
+.searchField select:focus {
+  border-color: var(--dg-teal);
+}
+
+.searchSubmitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--dg-teal);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.searchSubmitBtn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.trendingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #eef4f2;
+}
+
+.trendingTitle {
+  color: #b9690e;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.trendingChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trendingChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid #e1ebe7;
+  border-radius: 999px;
+  background: #f7faf9;
+  color: var(--dg-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trendingChip:hover {
+  border-color: var(--dg-teal);
+  color: var(--dg-teal);
+}
+@media (max-width: 1199.98px) {
+  .heroSection {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .searchGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .searchSubmitBtn {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767.98px) {
+  .heroSection {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+@media (max-width: 575.98px) {
+  .heroSection {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .searchGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import styles from "./AccountFooter.module.scss";
-import { POLICY_LINKS, QUICK_LINKS } from "../accountData";
+import styles from "./GoFunFooter.module.scss";
+import { POLICY_LINKS, QUICK_LINKS } from "../Authentication/Account/Account Components/accountData";
 
-const AccountFooter = () => {
+const GoFunFooter = () => {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSent, setNewsletterSent] = useState(false);
 
@@ -140,4 +140,4 @@ const AccountFooter = () => {
   );
 };
 
-export default AccountFooter;
+export default GoFunFooter;

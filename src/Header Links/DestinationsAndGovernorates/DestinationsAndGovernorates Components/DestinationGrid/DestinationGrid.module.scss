@@ -1,0 +1,340 @@
+.destinationsSection {
+  padding: 34px 32px 40px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.sectionEyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--dg-teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.sectionHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dg-muted);
+  font-size: 12.5px;
+}
+
+.popularBadge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--dg-mint);
+  color: var(--dg-teal);
+  font-weight: 800;
+}
+
+.resetFilterBtn {
+  padding: 5px 12px;
+  border: 1px solid #d5e2dd;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--dg-ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.destinationsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.destinationCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--dg-border);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgb(16 45 40 / 5%);
+}
+
+.cardMedia {
+  position: relative;
+  height: 196px;
+  overflow: hidden;
+  background: #d8e5e0;
+}
+
+.cardMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardMediaGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(12 20 18 / 38%) 0%,
+    rgb(12 20 18 / 6%) 48%,
+    rgb(12 20 18 / 55%) 100%
+  );
+}
+
+.cardTopBadges {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.cardCategoryBadge,
+.cardLocationSubBadge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge_amber {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.badge_teal {
+  background: #007565;
+  color: #ffffff;
+}
+
+.badge_emerald {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.badge_cyan {
+  background: #0e7490;
+  color: #ffffff;
+}
+
+.badge_slate {
+  background: #334155;
+  color: #ffffff;
+}
+
+.cardLocationSubBadge {
+  background: rgb(15 24 22 / 72%);
+  color: #ffffff;
+}
+
+.favoriteButton {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+  color: #465854;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.favoriteActive {
+  color: #dc2626;
+}
+
+.cardMediaBottom {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ratingBadge,
+.govBadge {
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgb(15 24 22 / 76%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.starGold {
+  color: #fbbf24;
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.cardBody h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.cardBody p {
+  margin: 0 0 12px;
+  color: var(--dg-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.cardTag {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eef4fa;
+  color: #2f4f6f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #edf3f0;
+}
+
+.cardPrice span {
+  display: block;
+  color: var(--dg-muted);
+  font-size: 11px;
+}
+
+.cardPrice strong {
+  color: var(--dg-teal);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.cardPrice small {
+  margin-right: 4px;
+  color: var(--dg-muted);
+  font-size: 11px;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.detailsButton,
+.bookButton {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.detailsButton {
+  border: 1px solid #d5e2dd;
+  background: #ffffff;
+  color: var(--dg-ink);
+}
+
+.bookButton {
+  border: 0;
+  background: var(--dg-teal);
+  color: #ffffff;
+}
+
+.emptyState {
+  padding: 28px;
+  border: 1px dashed #cdded8;
+  border-radius: 14px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.showMoreWrap {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.showMoreButton {
+  padding: 11px 24px;
+  border: 1px solid #d3e0dc;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--dg-ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.showMoreNote {
+  margin: 10px 0 0;
+  color: var(--dg-muted);
+  font-size: 12px;
+}
+@media (max-width: 1199.98px) {
+  .destinationsSection {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .destinationsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767.98px) {
+  .destinationsSection {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 575.98px) {
+  .destinationsSection {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .destinationsGrid {
+    grid-template-columns: 1fr;
+  }
+}
