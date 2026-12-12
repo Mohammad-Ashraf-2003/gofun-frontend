@@ -1,0 +1,754 @@
+.page {
+    background: #f9f7fd;
+    color: #151e34;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.page * {
+    box-sizing: border-box;
+}
+
+.page button {
+    font: inherit;
+}
+
+.container {
+    width: min(1440px, calc(100% - 80px));
+    margin: 0 auto;
+}
+
+.heroBackground {
+    background: radial-gradient(ellipse at 54% 1%, #c3f0eb 0%, #ddf7f6 36%, transparent 67%);
+    padding-top: 30px;
+}
+
+.hero {
+    max-width: 1000px;
+    text-align: center;
+    margin: 0 auto;
+    padding: 0 0 48px;
+}
+
+.heroBadge {
+    display: inline-block;
+    background: white;
+    border-radius: 30px;
+    padding: 7px 18px;
+    color: #08776e;
+    font-size: 13px;
+    box-shadow: 0 2px 4px #00000008;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 72px);
+    line-height: 1.25;
+    letter-spacing: -2px;
+    margin: 25px 0 10px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #00645c;
+}
+
+.hero>p {
+    color: #5c6b69;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.interests {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 28px;
+}
+
+.interests button {
+    border: 0;
+    border-radius: 25px;
+    background: white;
+    color: #243047;
+    padding: 8px 15px;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px #00000009;
+}
+
+.interests .interestActive {
+    background: #00665c;
+    color: white;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 36px;
+    align-items: start;
+}
+
+.side {
+    display: grid;
+    gap: 28px;
+}
+
+.panel,
+.how,
+.route {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 6px #10182819;
+    padding: 28px;
+}
+
+.formHeading,
+.routeHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.formHeading h2,
+.routeHeading h2,
+.how h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.formHeading p,
+.step p {
+    color: #65716f;
+    font-size: 13px;
+    margin: 8px 0 0;
+    line-height: 1.65;
+}
+
+.formHeading>span {
+    color: #087158;
+    background: #dfefe8;
+    border-radius: 5px;
+    padding: 5px;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.promptLabel {
+    display: block;
+    margin-top: 22px;
+    color: #5d6a68;
+    font-size: 11px;
+}
+
+.panel textarea {
+    display: block;
+    resize: vertical;
+    margin-top: 6px;
+    width: 100%;
+    min-height: 100px;
+    border: 0;
+    border-radius: 9px;
+    background: #f0f1fc;
+    padding: 18px;
+    color: #202b40;
+    font: inherit;
+    line-height: 1.7;
+    box-shadow: inset 0 2px 6px #0000000a;
+}
+
+.promptHint {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #71807c;
+    font-size: 11px;
+    margin: 12px 0 20px;
+}
+
+.promptHint button {
+    border: 0;
+    background: none;
+    color: #08766c;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.choiceGroup {
+    border: 0;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.choiceGroup legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.choiceGroup>div {
+    display: flex;
+    gap: 5px;
+}
+
+.choiceGroup button {
+    flex: 1;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 4px;
+    color: #54625f;
+    background: #f0f1fc;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.choiceGroup .choiceActive {
+    background: #0d7c70;
+    color: white;
+    font-weight: bold;
+}
+
+.generate {
+    width: 100%;
+    border: 0;
+    border-radius: 9px;
+    padding: 15px;
+    background: #ff922b;
+    color: white;
+    font-weight: bold !important;
+    font-size: 18px !important;
+}
+
+.generate:disabled,
+.routeFooter button:disabled {
+    cursor: not-allowed;
+}
+
+.notice {
+    margin: 8px 0 0;
+    color: #7b8986;
+    font-size: 10px;
+    text-align: center;
+}
+
+.how {
+    box-shadow: 0 2px 4px #1018280d;
+}
+
+.how h2 {
+    margin-bottom: 22px;
+}
+
+.step {
+    display: flex;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.step>span {
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #a3f0e2;
+    color: #00685c;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.step:nth-of-type(2)>span {
+    background: #ffdfc7;
+    color: #a35600;
+}
+
+.step:nth-of-type(3)>span {
+    background: #91f5c5;
+}
+
+.step h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.routeHeading h2 {
+    font-size: 21px;
+}
+
+.routeHeading i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #006c4c;
+    vertical-align: middle;
+}
+
+.routeHeading>span {
+    background: #eef0ff;
+    color: #54625f;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.metrics {
+    margin-top: 22px;
+    padding: 16px 10px;
+    border-radius: 10px;
+    background: #f0f1fc;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    gap: 8px;
+}
+
+.metrics small {
+    display: block;
+    color: #697674;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.metrics strong {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.snapshots {
+    background: #f5f6fd;
+    border-radius: 12px;
+    margin-top: 18px;
+    padding: 16px;
+}
+
+.snapshots>div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.snapshots small {
+    color: #7b8885;
+}
+
+.snapshotGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.snapshot {
+    min-width: 0;
+    background: white;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px #0000000b;
+}
+
+.snapshot>div {
+    height: 135px;
+    background-position: center;
+    background-size: cover;
+}
+
+.snapshot p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    margin: 0;
+    padding: 8px;
+    font-size: 10px;
+}
+
+.snapshot p span {
+    color: #087365;
+    white-space: nowrap;
+}
+
+.timelineTitle {
+    margin: 28px 0 16px;
+    font-size: 17px;
+}
+
+.timeline {
+    display: grid;
+    gap: 16px;
+}
+
+.stop {
+    display: flex;
+    align-items: start;
+    gap: 16px;
+    background: #f6f7fd;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.stopNumber {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: #00675b;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.stop:nth-child(2) .stopNumber {
+    background: #a55b00;
+}
+
+.stopHeading {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.stopHeading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.stopHeading>span {
+    background: #b4f3e8;
+    color: #057565;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.stop:nth-child(2) .stopHeading>span {
+    background: #ffdec6;
+    color: #a15a00;
+}
+
+.stopHeading time {
+    color: #67736f;
+    direction: ltr;
+    font-size: 10px;
+    margin-right: auto;
+}
+
+.stop p {
+    margin: 9px 0;
+    color: #687572;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.tags span {
+    background: #eaedfd;
+    border-radius: 4px;
+    color: #66716e;
+    padding: 4px 6px;
+    font-size: 10px;
+}
+
+.routeFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.routeFooter strong {
+    font-size: 13px;
+}
+
+.routeFooter p {
+    color: #798581;
+    font-size: 11px;
+    margin: 5px 0 0;
+}
+
+.routeFooter button {
+    color: white;
+    background: #00645a;
+    border: 0;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-weight: bold;
+}
+
+.explore {
+    margin-top: 110px;
+}
+
+.exploreHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.exploreHeading span {
+    color: #08766d;
+    font-size: 13px;
+}
+
+.exploreHeading h2 {
+    margin: 12px 0 0;
+    font-size: clamp(26px, 3vw, 42px);
+}
+
+.exploreHeading>p {
+    max-width: 430px;
+    color: #687572;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.moodGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.moodCard {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px #0000000a;
+}
+
+.moodImage {
+    height: 260px;
+    background-size: cover;
+    background-position: center;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+}
+
+.moodImage>span {
+    align-self: start;
+    background: #ffffffed;
+    color: #182437;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.moodImage h3 {
+    font-size: 21px;
+    margin: 0 0 6px;
+}
+
+.moodImage p {
+    margin: 0;
+    font-size: 12px;
+    color: #e2e9e7;
+}
+
+.moodBody {
+    padding: 18px;
+}
+
+.moodBody p {
+    min-height: 50px;
+    color: #697673;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.moodBody>div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    color: #a86108;
+    font-size: 11px;
+}
+
+.moodBody a {
+    color: #00675d;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.mapSection {
+    margin-top: 28px;
+    margin-bottom: 40px;
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+    box-shadow: 0 3px 6px #00000018;
+}
+
+.mapText>span {
+    color: #a75b00;
+    background: #fff0df;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+
+.mapText h2 {
+    font-size: clamp(27px, 3vw, 40px);
+    line-height: 1.3;
+    margin: 25px 0 15px;
+}
+
+.mapText p {
+    color: #6c7975;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.mapFeatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #126d60;
+}
+
+.mapPreview {
+    min-height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background-color: #dfebe0;
+    background-image: repeating-linear-gradient(28deg, transparent 0 40px, #d4ddcc 41px 43px, transparent 44px 80px), repeating-linear-gradient(105deg, transparent 0 70px, #c7d6d2 71px 73px, transparent 74px 120px);
+}
+
+.mapLabels {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 80px;
+    color: #568a70;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.mapCaption {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    left: 15px;
+    background: #fffffff0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    font-size: 12px;
+}
+
+.mapCaption small {
+    display: block;
+    color: #77847e;
+    margin-top: 4px;
+}
+
+.mapCaption a {
+    background: #00645a;
+    color: white;
+    border-radius: 5px;
+    padding: 9px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .moodGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .explore {
+        margin-top: 65px;
+    }
+}
+
+@media (max-width: 650px) {
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero>p {
+        font-size: 14px;
+    }
+
+    .panel,
+    .how,
+    .route {
+        padding: 18px;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .snapshotGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .snapshot>div {
+        height: 150px;
+    }
+
+    .choiceGroup>div {
+        flex-wrap: wrap;
+    }
+
+    .choiceGroup button {
+        min-width: 40%;
+    }
+
+    .routeHeading,
+    .routeFooter,
+    .exploreHeading {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .moodGrid,
+    .mapSection {
+        grid-template-columns: 1fr;
+    }
+
+    .mapSection {
+        padding: 20px;
+    }
+
+    .mapPreview {
+        min-height: 230px;
+    }
+}

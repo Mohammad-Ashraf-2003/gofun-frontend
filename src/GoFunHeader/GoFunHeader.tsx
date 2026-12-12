@@ -11,7 +11,7 @@ const HEADER_LINKS = [
   { href: "/DestinationsAndGovernorates", label: "الوجهات والمحافظات" },
   { href: "/Experiences", label: "التجارب والأنشطة" },
   { href: "/Bookings", label: "حجوزاتي" },
-  { href: "/Ai-Route", label: "مسار الذكاء الاصطناعي" },
+  { href: "/AiRoute", label: "مسار الذكاء الاصطناعي" },
 ];
 
 const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
