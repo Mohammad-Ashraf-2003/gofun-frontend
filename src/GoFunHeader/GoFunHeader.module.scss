@@ -2,7 +2,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
   min-height: 76px;
   padding: 12px 24px;
   border-bottom: 1px solid #edf2f0;
@@ -69,10 +68,18 @@
   text-decoration: none;
   white-space: nowrap;
   transition: color 0.18s ease;
+  padding: 8px 16px;
 }
 
 .headerNav a:hover {
-  color: var(--acc-teal);
+  border-radius: 8px;
+  color: var(--acc-surface, #f0f0f0);
+  background-color: var(--acc-teal, #008080);
+}
+.headerNav a.active {
+  border-radius: 8px;
+  color: var(--acc-surface, #f0f0f0);
+  background-color: var(--acc-teal, #008080);
 }
 
 .headerTools {

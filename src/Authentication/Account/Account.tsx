@@ -3,22 +3,22 @@
 import { useState } from "react";
 import styles from "./Account.module.scss";
 import type { ProfileTab } from "./Account Components/accountData";
-import AccountHeader from "./Account Components/AccountHeader/AccountHeader";
+import GoFunHeader from "../../GoFunHeader/GoFunHeader";
 import ProfileHeaderCard from "./Account Components/ProfileHeaderCard/ProfileHeaderCard";
 import UpcomingTripCard from "./Account Components/UpcomingTripCard/UpcomingTripCard";
 import WalletSection from "./Account Components/WalletSection/WalletSection";
 import BadgesSection from "./Account Components/BadgesSection/BadgesSection";
 import WishlistSection from "./Account Components/WishlistSection/WishlistSection";
 import AccountSidebar from "./Account Components/AccountSidebar/AccountSidebar";
-import AccountFooter from "./Account Components/AccountFooter/AccountFooter";
+import GoFunFooter from "../../GoFunFooter/GoFunFooter";
 
 const Account = () => {
     const [activeTab, setActiveTab] = useState<ProfileTab>("overview");
-
+    const [showProfile, setShowProfile] = useState(true);
     return (
         <main className={styles.accountPage} dir="rtl">
             <div>
-                <AccountHeader />
+                <GoFunHeader showProfile={showProfile} setShowProfile={setShowProfile}/>
                 <ProfileHeaderCard activeTab={activeTab} onSelectTab={setActiveTab} />
 
                 <div className={styles.dashboardBody}>
@@ -40,7 +40,7 @@ const Account = () => {
                     <AccountSidebar activeTab={activeTab} />
                 </div>
 
-                <AccountFooter />
+                <GoFunFooter />
             </div>
         </main>
     );

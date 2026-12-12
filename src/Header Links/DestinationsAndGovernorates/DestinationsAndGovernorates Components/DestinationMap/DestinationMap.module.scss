@@ -1,0 +1,253 @@
+.mapHeroCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 28px;
+  margin: 24px 32px 0;
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #1b2a3b 0%, #0f1924 100%);
+  color: #ffffff;
+}
+
+.mapEyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgb(14 148 128 / 22%);
+  color: #7ee2d1;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.mapInfoCol h2 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.mapDescription {
+  margin: 0 0 22px;
+  color: #bfd0de;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.mapStatsRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.mapStatBox {
+  padding: 14px 16px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 6%);
+}
+
+.mapStatBox strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mapStatBox span {
+  color: #a4b7c7;
+  font-size: 12px;
+}
+
+.mapCtaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.openMapBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.openMapBtn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.offlineNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c2d4e3;
+  font-size: 12px;
+}
+
+.greenDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.mapCanvas {
+  position: relative;
+  min-height: 290px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 45% 48%, rgb(16 125 110 / 26%), transparent 60%),
+    linear-gradient(160deg, #25364a 0%, #162230 100%);
+}
+
+.mapTrailSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mapTopWeatherPill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(15 24 34 / 78%);
+  color: #e6f2f0;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.mapPinButton {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border: 1px solid rgb(255 255 255 / 26%);
+  border-radius: 999px;
+  background: rgb(15 25 36 / 75%);
+  color: #dbe8f0;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.activeMapPin {
+  border-color: #f59e0b;
+  background: #d97706;
+  color: #ffffff;
+}
+
+.mapPinPulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7ee2d1;
+}
+
+.activeMapPin .mapPinPulse {
+  background: #ffffff;
+}
+
+.mapPinLabel {
+  white-space: nowrap;
+}
+
+.mapFloatingCard {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--dg-ink);
+  box-shadow: 0 10px 22px rgb(0 0 0 / 26%);
+}
+
+.mapCardIcon {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: #fef0db;
+  color: #d97706;
+}
+
+.mapCardIcon svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.mapFloatingCard strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.mapFloatingCard span {
+  display: block;
+  color: var(--dg-muted);
+  font-size: 11px;
+}
+@media (max-width: 1199.98px) {
+
+  .mapHeroCard {
+    margin-right: 24px;
+    margin-left: 24px;
+  }
+}
+@media (max-width: 991.98px) {
+
+  .mapHeroCard {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767.98px) {
+
+  .mapHeroCard {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+}
+@media (max-width: 575.98px) {
+
+  .mapHeroCard {
+    margin-right: 16px;
+    margin-left: 16px;
+    padding: 20px 16px;
+  }
+
+  .mapStatsRow {
+    grid-template-columns: 1fr;
+  }
+}

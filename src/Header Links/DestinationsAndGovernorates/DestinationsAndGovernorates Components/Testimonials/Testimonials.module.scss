@@ -1,0 +1,127 @@
+.testimonialsSection {
+  padding: 44px 32px;
+  background: #ffffff;
+}
+
+.testimonialsHeader {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.testimonialsHeader span {
+  color: #b9690e;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.testimonialsHeader h2 {
+  margin: 6px 0 8px;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.testimonialsHeader p {
+  margin: 0;
+  color: var(--dg-muted);
+  font-size: 13.5px;
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.testimonialCard {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--dg-border);
+  border-radius: 16px;
+  background: #fbfdfd;
+}
+
+.reviewStars {
+  margin-bottom: 10px;
+  color: #f59e0b;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.testimonialCard blockquote {
+  margin: 0 0 18px;
+  color: #364542;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.reviewerRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.reviewerAvatar {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.avatar_teal {
+  background: #e1f4ef;
+  color: #00685c;
+}
+
+.avatar_amber {
+  background: #fef0db;
+  color: #b45309;
+}
+
+.avatar_mint {
+  background: #e6f6f0;
+  color: #0f766e;
+}
+
+.reviewerRow strong {
+  display: block;
+  font-size: 13px;
+}
+
+.reviewerRow span {
+  color: var(--dg-muted);
+  font-size: 11px;
+}
+@media (max-width: 1199.98px) {
+  .testimonialsSection {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+@media (max-width: 991.98px) {
+
+  .testimonialsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767.98px) {
+  .testimonialsSection {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+@media (max-width: 575.98px) {
+  .testimonialsSection {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .testimonialsGrid {
+    grid-template-columns: 1fr;
+  }
+}

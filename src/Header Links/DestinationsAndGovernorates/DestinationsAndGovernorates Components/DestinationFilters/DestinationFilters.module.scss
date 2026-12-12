@@ -1,0 +1,118 @@
+.filtersBar {
+  padding: 18px 32px;
+  border-top: 1px solid #edf3f0;
+  border-bottom: 1px solid #edf3f0;
+  background: #ffffff;
+}
+
+.categoryTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.categoryPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.categoryPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid #e2ece8;
+  border-radius: 999px;
+  background: #f9fbfb;
+  color: #3a4c48;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.activeCategoryPill {
+  border-color: var(--dg-teal);
+  background: var(--dg-teal);
+  color: #ffffff;
+}
+
+.categoryCount {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 8%);
+  font-size: 11px;
+}
+
+.activeCategoryPill .categoryCount {
+  background: rgb(255 255 255 / 22%);
+}
+
+.sortHint {
+  flex: 0 0 auto;
+  color: var(--dg-muted);
+  font-size: 12px;
+}
+
+.sortHint strong {
+  color: var(--dg-ink);
+}
+
+.governorateRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f6faf8;
+}
+
+.governorateLabel {
+  color: var(--dg-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.regionChip {
+  padding: 5px 12px;
+  border: 1px solid #dce8e4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #465854;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.activeRegionChip {
+  border-color: var(--dg-teal);
+  background: var(--dg-teal);
+  color: #ffffff;
+}
+@media (max-width: 1199.98px) {
+  .filtersBar {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+@media (max-width: 991.98px) {
+  .categoryTopRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 767.98px) {
+  .filtersBar {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+@media (max-width: 575.98px) {
+  .filtersBar {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
