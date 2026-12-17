@@ -21,6 +21,10 @@
   direction: ltr;
 }
 
+.accountIconTitle {
+  width: 55px;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -402,8 +406,6 @@
 .terms a,
 .loginPrompt button {
   color: var(--signup-teal);
-  font-weight: 700;
-  text-decoration: underline;
 }
 
 .loginPrompt {
@@ -419,6 +421,21 @@
   background: transparent;
   cursor: pointer;
   font: inherit;
+}
+
+.loginPrompt button span {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 26px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #006859;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
 }
 
 .signupFooter {

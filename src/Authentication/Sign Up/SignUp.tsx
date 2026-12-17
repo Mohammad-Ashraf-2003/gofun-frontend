@@ -14,6 +14,11 @@ const emailIcon = "/Authentication-Images/Sign-Up/clarity_email-solid.svg";
 const planeIcon = "/Authentication-Images/Sign-Up/clarity_airplane-line.svg";
 const brandIcon =
   "/Authentication-Images/Sign-Up/basil_location-check-outline.svg";
+const personTitleIcon =
+  "/Authentication-Images/Sign-Up/persontitle.svg";
+const googleIcon="/Authentication-Images/Sign-Up/google.svg";
+const appleIcon="/Authentication-Images/Sign-Up/apple.svg";
+
 
 const SignUp = ({ navigateTo }: SignUpPageProps) => {
   const {
@@ -35,7 +40,7 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
     <main className={styles.signupPage} dir="rtl">
       <SignUpHeader goToLogin={goToLogin} />
       <section className={styles.signupContent} aria-labelledby="signupTitle">
-        <div className={styles.accountIcon} aria-hidden="true">♙+</div>
+        <div className={styles.accountIcon} aria-hidden="true"><img className={styles.accountIconTitle} src={personTitleIcon}/></div>
         <h1 className={styles.signupTitle} id="signupTitle">
           إنشاء حساب جديد
         </h1>
@@ -46,11 +51,11 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
         <form className={styles.signupForm} onSubmit={handleSignup} noValidate>
           <div className={styles.socialRow}>
             <button className={styles.socialButton} type="button">
-              <span className={styles.googleIcon}>G</span>
+              <span className={styles.googleIcon}><img src={googleIcon} alt="" /></span>
               المتابعة باستخدام Google
             </button>
             <button className={styles.socialButton} type="button">
-              <span className={styles.appleIcon}>●</span>
+              <span className={styles.appleIcon}><img src={appleIcon} alt="" /></span>
               التسجيل بواسطة Apple
             </button>
           </div>
@@ -139,7 +144,7 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
             </p>
           )}
           <p className={styles.loginPrompt}>
-            لديك حساب بالفعل؟ <button type="button" onClick={goToLogin}>تسجيل الدخول</button>
+            لديك حساب بالفعل؟ <button type="button" onClick={goToLogin}><span>تسجيل الدخول</span></button>
           </p>
         </form>
       </section>
