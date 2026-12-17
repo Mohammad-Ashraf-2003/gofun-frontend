@@ -5,7 +5,7 @@ import useLoginFormPanelLogic from "./useLoginFormPanelLogic";
 
 type Language = "ar" | "en";
 const googleIcon = "/Authentication-Images/Sign-Up/google.svg";
-const appleIcon = "/Authentication-Images/Sign-Up/apple.svg";
+const appleIcon = "/Authentication-Images/Login/WhiteApple.svg";
 const copy = {
   ar: { login: "تسجيل الدخول ←", signUp: "♙ إنشاء حساب جديد", eyebrow: "انضم لعشاق المغامرة والترحال", title: "أهلاً بك مجدداً في", intro: "سجّل دخولك لمتابعة مغامراتك القادمة، واستعراض تذاكرك المحفوظة، وتخطيط مساراتك المخصصة في المملكة.", google: "Google  المتابعة باستخدام", apple: "Apple  المتابعة باستخدام", via: "أو عبر البريد الإلكتروني / الهاتف", email: "البريد الإلكتروني أو رقم الهاتف الأردني", password: "كلمة المرور", show: "إظهار", hide: "إخفاء", forgot: "نسيت كلمة المرور؟", submit: "تسجيل الدخول واستكشاف الأردن ←", submitting: "جارٍ تسجيل الدخول...", noAccount: "ليس لديك حساب بعد؟", create: "انضم الآن مجاناً وأنشئ GoFun", placeholder: "name@example.com أو 0790000000" },
   en: { login: "Login →", signUp: "♙ Create an account", eyebrow: "Join adventure lovers and travellers", title: "Welcome back to", intro: "Sign in to follow your next adventures, view saved tickets, and plan your custom routes around Jordan.", google: "Continue with Google", apple: "Continue with Apple", via: "or continue with email / phone", email: "Email or Jordanian phone number", password: "Password", show: "Show", hide: "Hide", forgot: "Forgot your password?", submit: "Sign in and explore Jordan →", submitting: "Signing in...", noAccount: "Don't have an account?", create: "Join free and create your GoFun account", placeholder: "name@example.com or 0790000000" },

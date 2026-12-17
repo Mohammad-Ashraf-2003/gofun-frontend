@@ -276,6 +276,9 @@
 }
 
 .cardBadges span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
     background: #fffffff0;
     color: #17303a;
     border-radius: 20px;
