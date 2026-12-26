@@ -13,6 +13,7 @@ export type SignupField =
   | "firstName"
   | "lastName"
   | "email"
+  | "phoneNumber"
   | "gender"
   | "birthDate"
   | "password"

@@ -65,11 +65,11 @@ const useSignUp = (navigateTo: (path: string) => void) => {
         return;
       }
 
-      Swal.fire({
+      await Swal.fire({
         title: result.message,
         icon: "success",
       });
-      navigateTo("/Login");
+      navigateTo("/Account");
     } catch {
       setErrorMessage("Signup failed. Please try again.");
     } finally {

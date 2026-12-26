@@ -41,7 +41,7 @@ export async function authenticatedBackendRequest<T = unknown>(
   const token = await getSessionToken();
   if (!token) throw new Error("Authentication required");
 
-  const backendUrl = process.env.BACKEND_API_URL || "http://localhost:5227";
+  const backendUrl = process.env.BACKEND_API_URL || "http://localhost:5119";
   const response = await axios.get<T>(new URL(path, backendUrl).toString(), {
     headers: { Authorization: `Bearer ${token}` },
     timeout: 15000,

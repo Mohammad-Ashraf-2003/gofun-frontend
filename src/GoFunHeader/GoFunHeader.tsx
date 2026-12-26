@@ -1,5 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
 import styles from "./GoFunHeader.module.scss";
 type GoFunHeaderProps = {
@@ -19,7 +20,7 @@ const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
   const [lang, setLang] = useState<"AR" | "EN">("AR");
   return (
     <header className={styles.topHeader}>
-      <a href="/" className={styles.headerBrand} aria-label="GoFun Jordan">
+      <Link href="/" className={styles.headerBrand} aria-label="GoFun Jordan">
         <span className={styles.headerBrandMark} aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="8.5" />
@@ -30,17 +31,17 @@ const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
           <strong dir="ltr">GoFun Jordan</strong>
           <small>سياحة ومغامرات الأردن</small>
         </span>
-      </a>
+      </Link>
 
       <nav className={styles.headerNav} aria-label="التنقل الرئيسي">
         {HEADER_LINKS.map((link) => (
-          <a
+          <Link
             key={link.href}
             href={link.href}
             onClick={() => setShowProfile && setShowProfile(false)}
             className={pathname === link.href ? styles.active : ""}    >
             {link.label}
-          </a>
+          </Link>
         ))}
       </nav>
 
@@ -77,14 +78,14 @@ const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
         ) : null}
 
 
-        <a href="/Login" className={styles.headerAccountBtn}>
+        <Link href={showProfile ? "/Account" : "/Login"} className={styles.headerAccountBtn}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <circle cx="12" cy="9.5" r="2.7" />
             <path d="M7.5 17.5c1.2-2.2 2.8-3.2 4.5-3.2s3.3 1 4.5 3.2" />
           </svg>
           <span>حسابي / تسجيل الدخول</span>
-        </a>
+        </Link>
       </div>
     </header>
   );

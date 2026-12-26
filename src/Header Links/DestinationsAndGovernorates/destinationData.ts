@@ -24,6 +24,7 @@ export interface DestinationItem {
   priceLabel: string;
   price: number;
   ctaLabel: string;
+  seasons: ("spring" | "summer" | "autumn")[];
   image: string;
 }
 
@@ -106,6 +107,7 @@ export const DESTINATIONS: DestinationItem[] = [
     priceLabel: "تبدأ التذكرة من",
     price: 35,
     ctaLabel: "احجز المسار",
+    seasons: ["spring", "autumn"],
     image: "/Destinations-Images/petra-treasury.jpg",
   },
   {
@@ -125,6 +127,7 @@ export const DESTINATIONS: DestinationItem[] = [
     priceLabel: "تبدأ الإقامة من",
     price: 65,
     ctaLabel: "اختر المخيم",
+    seasons: ["spring", "summer", "autumn"],
     image: "/Destinations-Images/wadi-rum-camp.jpg",
   },
   {
@@ -144,6 +147,7 @@ export const DESTINATIONS: DestinationItem[] = [
     priceLabel: "تبدأ المغامرة من",
     price: 21,
     ctaLabel: "حدد المغامرة",
+    seasons: ["summer"],
     image: "/Destinations-Images/wadi-mujib-hike.jpg",
   },
   {
@@ -163,6 +167,7 @@ export const DESTINATIONS: DestinationItem[] = [
     priceLabel: "يبدأ المسار من",
     price: 38,
     ctaLabel: "استكشف ضانا",
+    seasons: ["spring", "autumn"],
     image: "/Destinations-Images/dana-feynan.jpg",
   },
   {
@@ -182,6 +187,7 @@ export const DESTINATIONS: DestinationItem[] = [
     priceLabel: "التذكرة والنشاط من",
     price: 15,
     ctaLabel: "احجز اليوم الكامل",
+    seasons: ["spring", "summer"],
     image: "/Destinations-Images/jerash-oval-plaza.jpg",
   },
   {
@@ -201,6 +207,7 @@ export const DESTINATIONS: DestinationItem[] = [
     priceLabel: "رحلة القارب من",
     price: 30,
     ctaLabel: "عشاق البحر",
+    seasons: ["summer", "autumn"],
     image: "/Destinations-Images/aqaba-reef.jpg",
   },
 ];

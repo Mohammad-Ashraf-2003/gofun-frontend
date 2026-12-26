@@ -46,6 +46,7 @@ const DestinationExplorer = () => {
       if (selectedBudget === "mid" && (item.price < 30 || item.price > 50))
         return false;
       if (selectedBudget === "high" && item.price <= 50) return false;
+      if (!item.seasons.includes(selectedSeason as "spring" | "summer" | "autumn")) return false;
       return true;
     });
   }, [
@@ -53,6 +54,7 @@ const DestinationExplorer = () => {
     selectedRegion,
     selectedGovernorate,
     selectedBudget,
+    selectedSeason,
   ]);
 
   const toggleSaved = (id: string) => {
@@ -66,6 +68,7 @@ const DestinationExplorer = () => {
     setSelectedCategory("all");
     setSelectedRegion("all");
     setSelectedBudget("all");
+    setSelectedSeason("spring");
   };
 
   return (

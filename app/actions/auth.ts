@@ -13,7 +13,7 @@ import type {
   TokenResponse,
 } from "../../src/Interfaces/Sign Up/SignUpInterfaces";
 
-const backendUrl = process.env.BACKEND_API_URL || "http://localhost:5227";
+const backendUrl = process.env.BACKEND_API_URL || "http://localhost:5119";
 
 function readError(error: unknown, fallback: string): string {
   if (axios.isAxiosError(error)) {
@@ -60,6 +60,10 @@ function validateRegistration(
   }
   if (!form.gender) addError("gender", "Please select your gender.");
   if (!form.password) addError("password", "Password is required.");
+  else if (form.password.length < 8)
+    addError("password", "Password must be at least 8 characters.");
+  if (!form.phoneNumber?.trim())
+    addError("phoneNumber", "Phone number is required.");
   if (!form.confirmPassword)
     addError("confirmPassword", "Please confirm your password.");
   if (

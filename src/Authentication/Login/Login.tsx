@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import styles from "./Login.module.scss";
 import LoginFormPanel from "./LoginFormPanel/LoginFormPanel";
@@ -66,6 +68,9 @@ const Login = () => {
        <GoFunHeader/>
         <section className={styles.content}>
           <div className={styles.breadcrumb}>{text.home}</div>
+          <button type="button" onClick={toggleLanguage}>
+            {text.alternativeLanguage}
+          </button>
           <div className={styles.columns}>
             <section className={styles.authColumn} id="login">
               <LoginFormPanel language={language} />

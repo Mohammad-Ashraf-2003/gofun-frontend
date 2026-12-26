@@ -11,6 +11,7 @@ import type { SignUpPageProps } from "../../Interfaces/Sign Up/SignUpProps";
 
 const personIcon = "/Authentication-Images/Sign-Up/bi_person-circle.svg";
 const emailIcon = "/Authentication-Images/Sign-Up/clarity_email-solid.svg";
+const phoneIcon = "/Authentication-Images/Sign-Up/bi_person-circle.svg";
 const planeIcon = "/Authentication-Images/Sign-Up/clarity_airplane-line.svg";
 const brandIcon =
   "/Authentication-Images/Sign-Up/basil_location-check-outline.svg";
@@ -40,7 +41,7 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
     <main className={styles.signupPage} dir="rtl">
       <SignUpHeader goToLogin={goToLogin} />
       <section className={styles.signupContent} aria-labelledby="signupTitle">
-        <div className={styles.accountIcon} aria-hidden="true"><img className={styles.accountIconTitle} src={personTitleIcon}/></div>
+        <div className={styles.accountIcon} aria-hidden="true"><img className={styles.accountIconTitle} src={personTitleIcon} alt="" /></div>
         <h1 className={styles.signupTitle} id="signupTitle">
           إنشاء حساب جديد
         </h1>
@@ -48,7 +49,7 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
           ابدأ بتخطيط رحلتك القادمة بكل سهولة
         </p>
 
-        <form className={styles.signupForm} onSubmit={handleSignup} noValidate>
+        <form className={styles.signupForm} onSubmit={handleSignup}>
           <div className={styles.socialRow}>
             <button className={styles.socialButton} type="button">
               <span className={styles.googleIcon}><img src={googleIcon} alt="" /></span>
@@ -102,6 +103,17 @@ const SignUp = ({ navigateTo }: SignUpPageProps) => {
             value={form.email}
             icon={emailIcon}
             errors={fieldErrors.email}
+            onChange={handleTextChange}
+          />
+          <FormField
+            id="phoneNumber"
+            label="رقم الهاتف"
+            type="tel"
+            autoComplete="tel"
+            placeholder="0790000000"
+            value={form.phoneNumber ?? ""}
+            icon={phoneIcon}
+            errors={fieldErrors.phoneNumber}
             onChange={handleTextChange}
           />
           <GenderField
