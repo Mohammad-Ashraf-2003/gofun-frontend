@@ -65,12 +65,12 @@ const Login = () => {
   return (
     <main className={styles.loginPage} dir={language === "ar" ? "rtl" : "ltr"}>
       <div className={styles.siteShell}>
-       <GoFunHeader/>
+       <GoFunHeader
+          lang={language === "ar" ? "AR" : "EN"}
+          onLanguageToggle={toggleLanguage}
+        />
         <section className={styles.content}>
           <div className={styles.breadcrumb}>{text.home}</div>
-          <button type="button" onClick={toggleLanguage}>
-            {text.alternativeLanguage}
-          </button>
           <div className={styles.columns}>
             <section className={styles.authColumn} id="login">
               <LoginFormPanel language={language} />

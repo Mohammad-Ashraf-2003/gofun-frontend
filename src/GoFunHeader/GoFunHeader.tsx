@@ -6,20 +6,36 @@ import styles from "./GoFunHeader.module.scss";
 type GoFunHeaderProps = {
   showProfile?: boolean;
   setShowProfile?: (show: boolean) => void;
-}
+  lang?: "AR" | "EN";
+  onLanguageToggle?: () => void;
+};
 const HEADER_LINKS = [
-  { href: "/", label: "الرئيسية" },
-  { href: "/DestinationsAndGovernorates", label: "الوجهات والمحافظات" },
-  { href: "/Experiences", label: "التجارب والأنشطة" },
-  { href: "/Bookings", label: "حجوزاتي" },
-  { href: "/AiRoute", label: "مسار الذكاء الاصطناعي" },
+  { href: "/", AR: "الرئيسية", EN: "Home" },
+  { href: "/DestinationsAndGovernorates", AR: "الوجهات والمحافظات", EN: "Destinations & Governorates" },
+  { href: "/Experiences", AR: "التجارب والأنشطة", EN: "Experiences & Activities" },
+  { href: "/Bookings", AR: "حجوزاتي", EN: "My Bookings" },
+  { href: "/AiRoute", AR: "مسار الذكاء الاصطناعي", EN: "AI Route" },
 ];
 
-const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
+const GoFunHeader = ({
+  showProfile,
+  setShowProfile,
+  lang: controlledLang,
+  onLanguageToggle,
+}: GoFunHeaderProps) => {
   const pathname = usePathname();
-  const [lang, setLang] = useState<"AR" | "EN">("AR");
+  const [internalLang, setInternalLang] = useState<"AR" | "EN">("AR");
+  const lang = controlledLang ?? internalLang;
+  const toggleLanguage = () => {
+    if (onLanguageToggle) {
+      onLanguageToggle();
+      return;
+    }
+
+    setInternalLang((previous) => (previous === "AR" ? "EN" : "AR"));
+  };
   return (
-    <header className={styles.topHeader}>
+    <header className={styles.topHeader} lang={lang.toLowerCase()} dir={lang === "AR" ? "rtl" : "ltr"}>
       <Link href="/" className={styles.headerBrand} aria-label="GoFun Jordan">
         <span className={styles.headerBrandMark} aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -29,18 +45,18 @@ const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
         </span>
         <span className={styles.headerBrandText}>
           <strong dir="ltr">GoFun Jordan</strong>
-          <small>سياحة ومغامرات الأردن</small>
+          <small>{lang === "AR" ? "سياحة ومغامرات الأردن" : "Jordan Tourism & Adventures"}</small>
         </span>
       </Link>
 
-      <nav className={styles.headerNav} aria-label="التنقل الرئيسي">
+      <nav className={styles.headerNav} aria-label={lang === "AR" ? "التنقل الرئيسي" : "Main navigation"}>
         {HEADER_LINKS.map((link) => (
           <Link
             key={link.href}
             href={link.href}
             onClick={() => setShowProfile && setShowProfile(false)}
             className={pathname === link.href ? styles.active : ""}    >
-            {link.label}
+            {link[lang]}
           </Link>
         ))}
       </nav>
@@ -49,8 +65,8 @@ const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
         <button
           type="button"
           className={styles.langPill}
-          onClick={() => setLang((prev) => (prev === "AR" ? "EN" : "AR"))}
-          aria-label="تبديل اللغة"
+          onClick={toggleLanguage}
+          aria-label={lang === "AR" ? "تبديل اللغة إلى الإنجليزية" : "Switch language to Arabic"}
         >
           <span className={lang === "AR" ? styles.langActive : undefined}>
             AR
@@ -72,8 +88,8 @@ const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
         <span className={styles.toolsDivider} aria-hidden="true" />
         {showProfile ? (
           <div className={styles.explorerPill}>
-            <span className={styles.explorerName}>رزان</span>
-            <span className={styles.explorerRole}>مستكشف</span>
+            <span className={styles.explorerName}>{lang === "AR" ? "رزان" : "Razan"}</span>
+            <span className={styles.explorerRole}>{lang === "AR" ? "مستكشف" : "Explorer"}</span>
           </div>
         ) : null}
 
@@ -84,7 +100,7 @@ const GoFunHeader = ({ showProfile, setShowProfile }: GoFunHeaderProps) => {
             <circle cx="12" cy="9.5" r="2.7" />
             <path d="M7.5 17.5c1.2-2.2 2.8-3.2 4.5-3.2s3.3 1 4.5 3.2" />
           </svg>
-          <span>حسابي / تسجيل الدخول</span>
+          <span>{lang === "AR" ? "حسابي / تسجيل الدخول" : "My Account / Log In"}</span>
         </Link>
       </div>
     </header>
