@@ -1,17 +1,22 @@
 import styles from "../SignUp.module.scss";
 import type { SignUpHeaderProps } from "../../../Interfaces/Sign Up/SignUpProps";
 
+const personIcon = "/Authentication-Images/Sign-Up/personheader.svg";
 const brandIcon =
   "/Authentication-Images/Sign-Up/basil_location-check-outline.svg";
+const languageIcon =
+  "/Authentication-Images/Sign-Up/Language.svg";
+const aiIcon =
+  "/Authentication-Images/Sign-Up/AI-Bot-Account-Icon.svg";
 
 const SignUpHeader = ({ goToLogin }: SignUpHeaderProps) => (
   <header className={styles.signupHeader}>
     <div className={styles.headerActions}>
       <a className={styles.planningButton} href="#plan">Start Planning</a>
-      <button className={styles.iconButton} type="button" onClick={goToLogin} aria-label="تسجيل الدخول">◉</button>
-      <button className={styles.iconButton} type="button" aria-label="المساعد الذكي">♙</button>
+      <button className={styles.iconButton} type="button" onClick={goToLogin} aria-label="تسجيل الدخول"><img src={personIcon} alt="" /></button>
+      <button className={styles.iconButton} type="button" aria-label="المساعد الذكي"><img src={aiIcon} alt="" /></button>
       <button className={styles.language} type="button" aria-label="تغيير اللغة">
-        <span>عربي</span><span aria-hidden="true">◎</span>
+        <span>عربي</span><span aria-hidden="true"><img src={languageIcon} alt="" /></span>
       </button>
     </div>
 
